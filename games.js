@@ -34,7 +34,7 @@ const GAMES = [
     size: "57 MB",
     updated: "",
     downloads: {
-      android: "games/tiny-fishing.apk",
+      android: "https://github.com/larpek3/larppley/releases/download/v1/tiny-fishing.apk",
       windows: "",
     },
   },
@@ -53,7 +53,7 @@ const GAMES = [
     size: "83 MB",
     updated: "",
     downloads: {
-      android: "games/crashbound.apk",
+      android: "https://github.com/larpek3/larppley/releases/download/v1/crashbound.apk",
       windows: "",
     },
   },

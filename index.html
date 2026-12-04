@@ -35,6 +35,13 @@
     font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
     background: none; border: 0; color: var(--muted); padding: 5px 11px; border-radius: 999px;
   }
+  .devs-btn {
+    position: absolute; top: 16px; left: 16px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    background: var(--panel); color: var(--muted); border: 1px solid #2a3050; border-radius: 999px; padding: 8px 16px;
+  }
+  .devs-btn:hover { color: var(--text); }
+  .devs-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  @media (max-width: 420px) { header { padding-top: 76px; } }
   .lang button.active { background: var(--accent); color: #fff; }
   header {
     position: relative;
@@ -109,6 +116,16 @@
   .help ol { padding-left: 20px; display: grid; gap: 6px; }
 
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 24px; border-top: 1px solid #1c2036; }
+  .team { grid-column: 1/-1; background: var(--panel); border: 1px solid #23284a; border-radius: var(--radius); padding: 28px; text-align: center; }
+  .team h2 { font-size: 28px; font-weight: 900; }
+  .team p { color: var(--muted); margin: 6px 0 20px; }
+  .team-photo { width: 100%; max-width: 640px; border-radius: var(--radius); display: block; margin: 0 auto 24px; }
+  .devs { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .dev { display: flex; align-items: center; gap: 14px; background: var(--panel2); border-radius: 14px; padding: 14px 22px 14px 14px; text-align: left; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+  .nick { font-size: 20px; font-weight: 700; }
+  .role { color: var(--muted); font-size: 14px; }
   .empty { text-align: center; color: var(--muted); padding: 40px; grid-column: 1/-1; }
 </style>
 </head>
@@ -116,6 +133,7 @@
 
 <header>
   <div class="lang" id="lang"></div>
+  <button class="devs-btn" id="devsBtn"></button>
   <div class="logo" id="siteName"></div>
   <h1 data-i18n="heroTitle"></h1>
   <p class="subtitle" data-i18n="heroSubtitle"></p>
@@ -149,7 +167,7 @@
     uk: {
       heroTitle: 'Ігри, яких ще <span>немає в магазинах</span>',
       heroSubtitle: 'Завантажуй наші ігри раніше за всіх — до виходу в Google Play та Steam.',
-      all: 'Усі', by: 'від', version: 'Версія', updated: 'Оновлено', soon: 'скоро', game: 'Гра',
+      all: 'Усі', by: 'від', version: 'Версія', updated: 'Оновлено', soon: 'скоро', game: 'Гра', inDev: '🛠 В розробці', developers: 'Розробники', teamTitle: 'Наша команда', teamText: 'Ми робимо ігри самі — від ідеї до релізу.', gamesCount: 'Ігор',
       empty: 'Тут поки порожньо 🙂',
       android: 'Android (.apk)', windows: 'Windows', web: 'Грати онлайн',
       androidTitle: '📱 Як встановити гру на Android',
@@ -163,7 +181,7 @@
     ru: {
       heroTitle: 'Игры, которых ещё <span>нет в магазинах</span>',
       heroSubtitle: 'Скачивай наши игры раньше всех — до выхода в Google Play и Steam.',
-      all: 'Все', by: 'от', version: 'Версия', updated: 'Обновлено', soon: 'скоро', game: 'Игра',
+      all: 'Все', by: 'от', version: 'Версия', updated: 'Обновлено', soon: 'скоро', game: 'Игра', inDev: '🛠 В разработке', developers: 'Разработчики', teamTitle: 'Наша команда', teamText: 'Мы делаем игры сами — от идеи до релиза.', gamesCount: 'Игр',
       empty: 'Здесь пока пусто 🙂',
       android: 'Android (.apk)', windows: 'Windows', web: 'Играть онлайн',
       androidTitle: '📱 Как установить игру на Android',
@@ -177,7 +195,7 @@
     en: {
       heroTitle: 'Games that are <span>not in stores yet</span>',
       heroSubtitle: 'Download our games before everyone else — before they hit Google Play and Steam.',
-      all: 'All', by: 'by', version: 'Version', updated: 'Updated', soon: 'coming soon', game: 'Game',
+      all: 'All', by: 'by', version: 'Version', updated: 'Updated', soon: 'coming soon', game: 'Game', inDev: '🛠 In development', developers: 'Developers', teamTitle: 'Our team', teamText: 'We make games ourselves — from idea to release.', gamesCount: 'Games',
       empty: 'Nothing here yet 🙂',
       android: 'Android (.apk)', windows: 'Windows', web: 'Play online',
       androidTitle: '📱 How to install on Android',
@@ -218,7 +236,7 @@
 
   document.getElementById('siteName').textContent = SITE.name;
 
-  const ALL = '__all__';
+  const ALL = '__all__', DEV = '__dev__';
   const authors = [...new Set(GAMES.map(g => g.author))];
   let current = ALL;
   const filtersEl = document.getElementById('filters');
@@ -228,6 +246,9 @@
     b.onclick = () => { current = name; render(); };
     filtersEl.appendChild(b);
   });
+
+  const devsBtn = document.getElementById('devsBtn');
+  devsBtn.onclick = () => { current = current === DEV ? ALL : DEV; render(); };
 
   function esc(s) {
     return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -239,20 +260,24 @@
     document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     document.getElementById('footer').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.name;
     [...langEl.children].forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    devsBtn.textContent = '👥 ' + t('developers');
+    devsBtn.classList.toggle('active', current === DEV);
     [...filtersEl.children].forEach(b => {
       b.textContent = b.dataset.author === ALL ? t('all') : b.dataset.author;
       b.classList.toggle('active', b.dataset.author === current);
     });
 
-    const list = GAMES.filter(g => current === ALL || g.author === current);
     const grid = document.getElementById('grid');
+    document.querySelector('.help').style.display = current === DEV ? 'none' : '';
+    if (current === DEV) { grid.innerHTML = renderTeam(); return; }
+    const list = GAMES.filter(g => current === ALL || g.author === current);
     if (!list.length) { grid.innerHTML = `<p class="empty">${esc(t('empty'))}</p>`; return; }
 
     grid.innerHTML = list.map(g => {
       const cover = g.image
         ? `<div class="cover" style="background-image:url('${esc(g.image)}')">`
         : `<div class="cover">${esc(g.emoji || '🎮')}`;
-      const links = Object.entries(g.downloads || {}).map(([platform, url], i) => {
+      const links = g.status === 'dev' ? `<span class="btn soon">${esc(t('inDev'))}</span>` : Object.entries(g.downloads || {}).map(([platform, url], i) => {
         const label = esc(T[lang][platform] || platform);
         return url
           ? `<a class="btn ${i ? 'alt' : ''}" href="${esc(url)}" ${platform === 'web' ? 'target="_blank" rel="noopener"' : 'download'}>⬇ ${label}</a>`
@@ -274,6 +299,25 @@
           </div>
         </article>`;
     }).join('');
+  }
+  function renderTeam() {
+    const devs = (typeof DEVELOPERS !== 'undefined' ? DEVELOPERS : authors.map(n => ({ nick: n })));
+    return `
+      <section class="team">
+        <h2>${esc(t('teamTitle'))}</h2>
+        <p>${esc(t('teamText'))}</p>
+        ${SITE.teamPhoto ? `<img class="team-photo" src="${esc(SITE.teamPhoto)}" alt="${esc(t('teamTitle'))}">` : ''}
+        <div class="devs">
+          ${devs.map(d => `
+            <div class="dev">
+              <div class="avatar">${esc(d.emoji || d.nick[0].toUpperCase())}</div>
+              <div>
+                <div class="nick">${esc(d.nick)}</div>
+                <div class="role">${esc(tr(d.role) || '')}${tr(d.role) ? ' · ' : ''}${esc(t('gamesCount'))}: ${GAMES.filter(g => g.author === d.nick).length}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </section>`;
   }
   render();
 </script>

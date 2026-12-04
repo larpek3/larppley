@@ -4,7 +4,14 @@
 
 const SITE = {
   name: "Larppley",
+  teamPhoto: "images/team.webp",   // фото на вкладці «Розробники»
 };
+
+// Розробники (вкладка «Розробники»)
+const DEVELOPERS = [
+  { nick: "Larpek" },
+  { nick: "parashuk" },
+];
 
 // Кожна гра — це один блок { ... }. Щоб додати гру — скопіюй блок і зміни текст.
 //
@@ -16,6 +23,7 @@ const SITE = {
 //   windows: "games/назва.zip"   — заархівована папка з грою
 //   web:     "https://..."       — якщо в гру можна грати в браузері
 //   Якщо поставити "" (порожньо) — кнопка покаже «скоро».
+// status: "dev" — гра в розробці (замість кнопок буде «В розробці»).
 // image: картинка-обкладинка (наприклад "images/гра.png"). Якщо нема — буде emoji.
 
 const GAMES = [
@@ -55,6 +63,32 @@ const GAMES = [
     downloads: {
       android: "https://github.com/larpek3/larppley/releases/download/v1/crashbound.apk",
       windows: "",
+    },
+  },
+  {
+    title: "?",
+    author: "parashuk",
+    genre: "?",
+    emoji: "❓",
+    image: "",
+    status: "dev",
+    description: {
+      uk: "Гра в розробці. Скоро тут з'являться подробиці!",
+      ru: "Игра в разработке. Скоро здесь появятся подробности!",
+      en: "Game in development. Details coming soon!",
+    },
+  },
+  {
+    title: "?",
+    author: "parashuk",
+    genre: "?",
+    emoji: "❓",
+    image: "",
+    status: "dev",
+    description: {
+      uk: "Гра в розробці. Скоро тут з'являться подробиці!",
+      ru: "Игра в разработке. Скоро здесь появятся подробности!",
+      en: "Game in development. Details coming soon!",
     },
   },
 ];

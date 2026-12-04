@@ -126,6 +126,30 @@
     background: linear-gradient(135deg, var(--accent), var(--accent2)); }
   .nick { font-size: 20px; font-weight: 700; }
   .role { color: var(--muted); font-size: 14px; }
+  .idea { margin-top: 56px; background: var(--panel); border: 1px solid #23284a; border-radius: var(--radius); padding: 28px; }
+  .idea h2 { font-size: 22px; }
+  .idea > p { color: var(--muted); margin: 4px 0 18px; }
+  .idea form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .idea label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); font-weight: 500; }
+  .idea label.wide, .idea .btn, .idea-msg { grid-column: 1/-1; }
+  .idea select, .idea input, .idea textarea {
+    font: inherit; color: var(--text); background: var(--panel2); border: 1px solid #343b66;
+    border-radius: 10px; padding: 10px 12px; resize: vertical;
+  }
+  .idea select:focus, .idea input:focus, .idea textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .idea .btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; justify-self: start; padding: 12px 24px; }
+  .idea .btn:disabled { opacity: .6; cursor: default; }
+  .idea-msg { min-height: 1.5em; font-weight: 500; }
+  .hp { position: absolute; left: -9999px; }
+  @media (max-width: 520px) { .idea form { grid-template-columns: 1fr; } }
+  .votes { display: flex; gap: 8px; }
+  .vote {
+    font: inherit; font-size: 18px; cursor: pointer; background: var(--panel2); border: 1px solid #343b66;
+    border-radius: 10px; padding: 6px 14px; filter: grayscale(1); opacity: .7; transition: .15s;
+  }
+  .vote:hover { opacity: 1; filter: none; }
+  .vote.on { filter: none; opacity: 1; border-color: var(--accent2); background: rgba(34,211,166,.15); }
+  .vote.on.down { border-color: #ff5c7a; background: rgba(255,92,122,.15); }
   .empty { text-align: center; color: var(--muted); padding: 40px; grid-column: 1/-1; }
 </style>
 </head>
@@ -143,6 +167,19 @@
 
 <main>
   <div class="grid" id="grid"></div>
+
+  <section class="idea" id="idea">
+    <h2 data-i18n="ideaTitle"></h2>
+    <p data-i18n="ideaText"></p>
+    <form id="ideaForm" autocomplete="off">
+      <label><span data-i18n="ideaDev"></span><select name="dev" id="ideaDev"></select></label>
+      <label><span data-i18n="ideaNick"></span><input name="nick" maxlength="50"></label>
+      <label class="wide"><span data-i18n="ideaBody"></span><textarea name="text" rows="4" maxlength="2000"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" aria-hidden="true">
+      <button type="submit" class="btn" id="ideaSend"></button>
+      <p class="idea-msg" id="ideaMsg"></p>
+    </form>
+  </section>
 
   <section class="help">
     <h2 data-i18n="androidTitle"></h2>
@@ -168,6 +205,11 @@
       heroTitle: 'Ігри, яких ще <span>немає в магазинах</span>',
       heroSubtitle: 'Завантажуй наші ігри раніше за всіх — до виходу в Google Play та Steam.',
       all: 'Усі', by: 'від', version: 'Версія', updated: 'Оновлено', soon: 'скоро', game: 'Гра', inDev: '🛠 В розробці', developers: 'Розробники', teamTitle: 'Наша команда', teamText: 'Ми робимо ігри самі — від ідеї до релізу.', gamesCount: 'Ігор',
+      ideaTitle: '💡 Є ідея для гри?', ideaText: 'Напиши її розробнику — він отримає лист.',
+      ideaDev: 'Кому', ideaNick: 'Твій нік', ideaBody: 'Твоя ідея', ideaPh: 'Наприклад: гра про кота, який рятує місто…',
+      ideaSend: 'Надіслати розробнику', ideaSending: 'Надсилаю…', ideaOk: '✅ Надіслано! Дякуємо за ідею.', ideaErr: '❌ Не вдалося надіслати. Спробуй ще раз.',
+      ideaNeed: 'Напиши нік і ідею.', ideaOff: 'Надсилання ідей скоро запрацює.',
+      like: 'Подобається', dislike: 'Не подобається',
       empty: 'Тут поки порожньо 🙂',
       android: 'Android (.apk)', windows: 'Windows', web: 'Грати онлайн',
       androidTitle: '📱 Як встановити гру на Android',
@@ -182,6 +224,11 @@
       heroTitle: 'Игры, которых ещё <span>нет в магазинах</span>',
       heroSubtitle: 'Скачивай наши игры раньше всех — до выхода в Google Play и Steam.',
       all: 'Все', by: 'от', version: 'Версия', updated: 'Обновлено', soon: 'скоро', game: 'Игра', inDev: '🛠 В разработке', developers: 'Разработчики', teamTitle: 'Наша команда', teamText: 'Мы делаем игры сами — от идеи до релиза.', gamesCount: 'Игр',
+      ideaTitle: '💡 Есть идея для игры?', ideaText: 'Напиши её разработчику — он получит письмо.',
+      ideaDev: 'Кому', ideaNick: 'Твой ник', ideaBody: 'Твоя идея', ideaPh: 'Например: игра про кота, который спасает город…',
+      ideaSend: 'Отправить разработчику', ideaSending: 'Отправляю…', ideaOk: '✅ Отправлено! Спасибо за идею.', ideaErr: '❌ Не удалось отправить. Попробуй ещё раз.',
+      ideaNeed: 'Напиши ник и идею.', ideaOff: 'Отправка идей скоро заработает.',
+      like: 'Нравится', dislike: 'Не нравится',
       empty: 'Здесь пока пусто 🙂',
       android: 'Android (.apk)', windows: 'Windows', web: 'Играть онлайн',
       androidTitle: '📱 Как установить игру на Android',
@@ -196,6 +243,11 @@
       heroTitle: 'Games that are <span>not in stores yet</span>',
       heroSubtitle: 'Download our games before everyone else — before they hit Google Play and Steam.',
       all: 'All', by: 'by', version: 'Version', updated: 'Updated', soon: 'coming soon', game: 'Game', inDev: '🛠 In development', developers: 'Developers', teamTitle: 'Our team', teamText: 'We make games ourselves — from idea to release.', gamesCount: 'Games',
+      ideaTitle: '💡 Got a game idea?', ideaText: 'Send it to a developer — they will get an email.',
+      ideaDev: 'To', ideaNick: 'Your nickname', ideaBody: 'Your idea', ideaPh: 'For example: a game about a cat who saves the city…',
+      ideaSend: 'Send to developer', ideaSending: 'Sending…', ideaOk: '✅ Sent! Thanks for the idea.', ideaErr: '❌ Could not send. Please try again.',
+      ideaNeed: 'Enter your nickname and idea.', ideaOff: 'Idea sending is coming soon.',
+      like: 'Like', dislike: 'Dislike',
       empty: 'Nothing here yet 🙂',
       android: 'Android (.apk)', windows: 'Windows', web: 'Play online',
       androidTitle: '📱 How to install on Android',
@@ -269,6 +321,7 @@
 
     const grid = document.getElementById('grid');
     document.querySelector('.help').style.display = current === DEV ? 'none' : '';
+    renderIdeaForm();
     if (current === DEV) { grid.innerHTML = renderTeam(); return; }
     const list = GAMES.filter(g => current === ALL || g.author === current);
     if (!list.length) { grid.innerHTML = `<p class="empty">${esc(t('empty'))}</p>`; return; }
@@ -296,10 +349,58 @@
               ${g.updated ? `<span>${esc(t('updated'))} ${esc(g.updated)}</span>` : ''}
             </div>
             <div class="downloads">${links}</div>
+            <div class="votes" data-game="${esc(g.id || tr(g.title))}">
+              <button class="vote up ${myVote(g) === 'like' ? 'on' : ''}" data-v="like" title="${esc(t('like'))}" aria-label="${esc(t('like'))}">👍</button>
+              <button class="vote down ${myVote(g) === 'dislike' ? 'on' : ''}" data-v="dislike" title="${esc(t('dislike'))}" aria-label="${esc(t('dislike'))}">👎</button>
+            </div>
           </div>
         </article>`;
     }).join('');
   }
+  // ---------- Відправка на сервер (Google Таблиця) ----------
+  function send(data) {
+    if (!SITE.apiUrl) return Promise.reject(new Error('no apiUrl'));
+    return fetch(SITE.apiUrl, { method: 'POST', body: new URLSearchParams(data) })
+      .then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error); return j; });
+  }
+
+  // ---------- Лайки (бачить тільки власник у таблиці) ----------
+  const votes = JSON.parse(localStorage.getItem('votes') || '{}');
+  const gameKey = g => g.id || tr(g.title);
+  const myVote = g => votes[gameKey(g)] || '';
+  document.getElementById('grid').addEventListener('click', e => {
+    const b = e.target.closest('.vote'); if (!b) return;
+    const box = b.parentElement, game = box.dataset.game;
+    const prev = votes[game] || '';
+    const vote = prev === b.dataset.v ? '' : b.dataset.v;   // повторний клік знімає голос
+    if (vote) votes[game] = vote; else delete votes[game];
+    localStorage.setItem('votes', JSON.stringify(votes));
+    box.querySelectorAll('.vote').forEach(x => x.classList.toggle('on', x.dataset.v === vote));
+    send({ type: 'vote', game, vote: vote || 'none', prev: prev || 'none' }).catch(() => {});
+  });
+
+  // ---------- Ідея для розробника ----------
+  const ideaForm = document.getElementById('ideaForm'), ideaMsg = document.getElementById('ideaMsg');
+  const devSelect = document.getElementById('ideaDev');
+  const devList = (typeof DEVELOPERS !== 'undefined' ? DEVELOPERS : authors.map(n => ({ nick: n })));
+  devList.forEach(d => { const o = document.createElement('option'); o.value = o.textContent = d.nick; devSelect.appendChild(o); });
+  function renderIdeaForm() {
+    document.getElementById('ideaSend').textContent = t('ideaSend');
+    ideaForm.text.placeholder = t('ideaPh');
+    if (!SITE.apiUrl) { ideaMsg.textContent = t('ideaOff'); ideaMsg.style.color = 'var(--muted)'; }
+  }
+  ideaForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = ideaForm, btn = document.getElementById('ideaSend');
+    const nick = f.nick.value.trim(), text = f.text.value.trim();
+    if (!nick || !text) { ideaMsg.textContent = t('ideaNeed'); ideaMsg.style.color = '#ffb35c'; return; }
+    btn.disabled = true; btn.textContent = t('ideaSending'); ideaMsg.textContent = '';
+    send({ type: 'idea', dev: f.dev.value, nick, text, website: f.website.value })
+      .then(() => { ideaMsg.textContent = t('ideaOk'); ideaMsg.style.color = 'var(--accent2)'; f.text.value = ''; })
+      .catch(() => { ideaMsg.textContent = SITE.apiUrl ? t('ideaErr') : t('ideaOff'); ideaMsg.style.color = '#ff5c7a'; })
+      .finally(() => { btn.disabled = false; btn.textContent = t('ideaSend'); });
+  });
+
   function renderTeam() {
     const devs = (typeof DEVELOPERS !== 'undefined' ? DEVELOPERS : authors.map(n => ({ nick: n })));
     return `

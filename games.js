@@ -5,6 +5,7 @@
 const SITE = {
   name: "Larppley",
   teamPhoto: "images/team.webp",   // фото на вкладці «Розробники»
+  apiUrl: "https://script.google.com/macros/s/AKfycbx4bpuVCWvhfauzkYZExp6Aj8ckxfLqerfKeg6H7G4y61RSxFwtkbFKBx0qlNWjFhq9/exec",                        // адреса Google Apps Script (ідеї та лайки)
 };
 
 // Розробники (вкладка «Розробники»)
@@ -23,11 +24,13 @@ const DEVELOPERS = [
 //   windows: "games/назва.zip"   — заархівована папка з грою
 //   web:     "https://..."       — якщо в гру можна грати в браузері
 //   Якщо поставити "" (порожньо) — кнопка покаже «скоро».
+// id: коротка назва гри латиницею (для лайків), не змінюй її після запуску.
 // status: "dev" — гра в розробці (замість кнопок буде «В розробці»).
 // image: картинка-обкладинка (наприклад "images/гра.png"). Якщо нема — буде emoji.
 
 const GAMES = [
   {
+    id: "tiny-fishing",
     title: "Tiny Fishing",
     author: "Larpek",
     genre: { uk: "Рибалка", ru: "Рыбалка", en: "Fishing" },
@@ -47,6 +50,7 @@ const GAMES = [
     },
   },
   {
+    id: "crashbound",
     title: "Crashbound",
     author: "Larpek",
     genre: { uk: "Машини", ru: "Машины", en: "Cars" },
@@ -66,6 +70,7 @@ const GAMES = [
     },
   },
   {
+    id: "parashuk-1",
     title: "?",
     author: "parashuk",
     genre: "?",
@@ -79,6 +84,7 @@ const GAMES = [
     },
   },
   {
+    id: "parashuk-2",
     title: "?",
     author: "parashuk",
     genre: "?",

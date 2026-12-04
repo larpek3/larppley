@@ -1,3 +1,4 @@
 .claude/
 games/*.apk
 games/*.zip
+server/

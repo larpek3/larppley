@@ -1,0 +1,60 @@
+// =============================================================
+//  ТУТ РЕДАГУЙ САЙТ. Більше нічого чіпати не потрібно.
+// =============================================================
+
+const SITE = {
+  name: "Larppley",
+};
+
+// Кожна гра — це один блок { ... }. Щоб додати гру — скопіюй блок і зміни текст.
+//
+// Тексти можна писати трьома мовами: { uk: "...", ru: "...", en: "..." }.
+// Якщо якоїсь мови немає — покажеться українська (або просто один рядок "..." для всіх мов).
+//
+// downloads: посилання на файли гри.
+//   android: "games/назва.apk"   — файл .apk поклади в папку games
+//   windows: "games/назва.zip"   — заархівована папка з грою
+//   web:     "https://..."       — якщо в гру можна грати в браузері
+//   Якщо поставити "" (порожньо) — кнопка покаже «скоро».
+// image: картинка-обкладинка (наприклад "images/гра.png"). Якщо нема — буде emoji.
+
+const GAMES = [
+  {
+    title: "Tiny Fishing",
+    author: "Larpek",
+    genre: { uk: "Рибалка", ru: "Рыбалка", en: "Fishing" },
+    emoji: "🎣",
+    image: "",
+    description: {
+      uk: "Закидай вудку, лови рибу і покращуй своє спорядження, щоб дістатися до найглибших і найрідкісніших риб.",
+      ru: "Закидывай удочку, лови рыбу и улучшай снаряжение, чтобы добраться до самых глубоких и редких рыб.",
+      en: "Cast your line, catch fish and upgrade your gear to reach the deepest and rarest fish.",
+    },
+    version: "",
+    size: "57 MB",
+    updated: "",
+    downloads: {
+      android: "games/tiny-fishing.apk",
+      windows: "",
+    },
+  },
+  {
+    title: "Crashbound",
+    author: "Larpek",
+    genre: { uk: "Машини", ru: "Машины", en: "Cars" },
+    emoji: "🚗",
+    image: "images/crashbound.webp",
+    description: {
+      uk: "Їдь на машині по спуску вниз та старайся не врізатися.",
+      ru: "Едь на машине по спуску вниз и старайся не врезаться.",
+      en: "Drive your car down the slope and try not to crash.",
+    },
+    version: "",
+    size: "83 MB",
+    updated: "",
+    downloads: {
+      android: "games/crashbound.apk",
+      windows: "",
+    },
+  },
+];

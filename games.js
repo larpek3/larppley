@@ -70,6 +70,26 @@ const GAMES = [
     },
   },
   {
+    id: "blodkill",
+    title: "Blodkill",
+    author: "Larpek",
+    genre: { uk: "Екшн · 18+", ru: "Экшен · 18+", en: "Action · 18+" },
+    emoji: "🩸",
+    image: "",
+    description: {
+      uk: "Жорстока кривава гра. Зараз вона в бета-версії, тому сюжету поки що немає.",
+      ru: "Жестокая кровавая игра. Сейчас она в бета-версии, поэтому сюжета пока нет.",
+      en: "A brutal, bloody game. It's in beta right now, so there's no story yet.",
+    },
+    version: "Beta",
+    size: "29 MB",
+    updated: "06.12.2026",
+    downloads: {
+      android: "https://github.com/larpek3/larppley/releases/download/v1/blodkill.apk",
+      windows: "",
+    },
+  },
+  {
     id: "parashuk-1",
     title: "?",
     author: "parashuk",

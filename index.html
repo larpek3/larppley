@@ -328,7 +328,7 @@
 
     grid.innerHTML = list.map(g => {
       const cover = g.image
-        ? `<div class="cover" style="background-image:url('${esc(g.image)}')">`
+        ? `<div class="cover" style="background-image:url('${esc(g.image)}');background-position:${esc(g.imagePos || 'center')}">`
         : `<div class="cover">${esc(g.emoji || '🎮')}`;
       const links = g.status === 'dev' ? `<span class="btn soon">${esc(t('inDev'))}</span>` : Object.entries(g.downloads || {}).map(([platform, url], i) => {
         const label = esc(T[lang][platform] || platform);
